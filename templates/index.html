@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lung Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Lung Cancer Prediction System</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Smoking (0/1)</label>
+        <input type="number" name="smoking" required>
+
+        <label>Anxiety (0/1)</label>
+        <input type="number" name="anxiety" required>
+
+        <label>Peer Pressure (0/1)</label>
+        <input type="number" name="peer_pressure" required>
+
+        <label>Chronic Disease (0/1)</label>
+        <input type="number" name="chronic_disease" required>
+
+        <label>Fatigue (0/1)</label>
+        <input type="number" name="fatigue" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3 class="result">{{ prediction }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
